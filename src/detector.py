@@ -490,7 +490,7 @@ class ALPRPipeline:
         latency: PipelineLatency,
         consensus: ConsensusResult | None,
     ) -> None:
-        """Dibuja overlays nítidos de telemetría vial de misión crítica (anti-AI slop)."""
+        """Dibuja las cajas detectadas y el panel de tiempos por etapa sobre el cuadro."""
         frame_width = frame.shape[1]
         font_scale = max(
             OVERLAY_FONT_MIN_SCALE,
