@@ -147,7 +147,7 @@ Docker construye la imagen a partir de `Dockerfile` (`python:3.12-slim`), inicia
 
 ### Pruebas, linter y scripts
 
-El repositorio tiene **92 pruebas de Python** (`pytest`) y **10 pruebas de la web** (`node --test`), revisadas con Ruff:
+El repositorio tiene **95 pruebas de Python** (`pytest`) y **13 pruebas de la web** (`node --test`), revisadas con Ruff:
 
 ```bash
 .venv/bin/ruff check src tests
@@ -197,8 +197,7 @@ smart-alpr-iot/
 ├── docs/
 │   ├── analisis_tecnico_A_E.md       # Análisis técnico (secciones A-E)
 │   ├── ficha_cliente.md              # Contexto académico del problema
-│   ├── diseno/                       # Maquetas aprobadas del sitio web
-│   └── informe/                      # Informe académico (DOCX y PDF)
+│   └── diseno/                       # Maquetas aprobadas del sitio web
 ├── models/                           # Pesos YOLO entrenados (best.pt)
 ├── notebooks/
 │   └── entrenamiento_y_metricas.ipynb
@@ -211,8 +210,8 @@ smart-alpr-iot/
 │   ├── math_proof.py                 # Verificación Sobel 3x3 frente a OpenCV
 │   ├── preprocessor.py               # Normalización, grises y etapas de inspección
 │   └── validator.py                  # Validador colombiano y búfer de votación
-├── tests/                            # 92 pruebas con pytest
-├── website/                          # Sitio estático ES/EN con laboratorio OpenCV.js (10 pruebas Node)
+├── tests/                            # 95 pruebas con pytest
+├── website/                          # Sitio estático ES/EN con laboratorio OpenCV.js (13 pruebas Node)
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt

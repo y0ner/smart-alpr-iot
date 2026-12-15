@@ -70,3 +70,6 @@ runs/
 
 # Engram local config
 .engram/
+
+# Informe académico: se queda solo en local (no se publica)
+docs/informe/

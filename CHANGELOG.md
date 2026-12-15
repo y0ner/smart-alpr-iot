@@ -17,14 +17,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Static bilingual ES/EN website (`website/`) with an interactive browser-side OpenCV.js lab, theme switcher, validator/voter demos, and 10 Node tests (#8).
 - Google Colab notebook (`notebooks/entrenamiento_y_metricas.ipynb`) for real Ultralytics YOLO training and evaluation (#4).
 - Measured A/B benchmark (`src/benchmark_ab.py`) against the labeled sample set (#2).
-- Academic technical report in DOCX and PDF using the university template (#10) and MIT license (`LICENSE`, #12).
-- Python test suite (92 pytest tests) and GitHub Actions CI workflow (`.github/workflows/ci.yml`) running Ruff and pytest.
+- MIT license (`LICENSE`, #12).
+- Python test suite (95 pytest tests) and GitHub Actions CI workflow (`.github/workflows/ci.yml`) running Ruff and pytest.
 
 ### Changed
 
 - Normalized plate crops to 140 px height and switched EasyOCR input from the previous binary mask to grayscale, improving exact matches on the 11 sample photos from `0/11` (2.5–15.9 s) to `6/11` (0.4–2.2 s, mean 1.2 s on CPU) (#5).
 - Updated the Sobel fallback detector with heuristic scoring, non-maximum suppression (NMS), and early stopping (#3).
 - Redesigned the static website to the "lab notebook" (`cuaderno de laboratorio`) layout.
+
+### Removed
+
+- University report files (DOCX and PDF) from the repository.
 
 ### Fixed
 
