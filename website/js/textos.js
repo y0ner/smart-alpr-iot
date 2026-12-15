@@ -272,7 +272,7 @@ export const TEXTOS = {
     "correr.btn_copiar": "Copiar",
     "correr.copiado": "Comandos copiados.",
     "correr.copiar_error": "No se pudo copiar. Selecciona el bloque y copia manualmente.",
-    "correr.ficha": "Python 3.12 o Docker · Licencia MIT · 92 pruebas de Python y 13 de la web",
+    "correr.ficha": "Python 3.12 o Docker · Licencia MIT · 95 pruebas de Python y 13 de la web",
 
     "pie.autor_prog": "Yoner Isaza · Ingeniería de Sistemas, Universidad de La Guajira",
     "pie.docente": "Docente: Eduardo Sierra Fragozo",
@@ -555,7 +555,7 @@ export const TEXTOS = {
     "correr.btn_copiar": "Copy",
     "correr.copiado": "Commands copied.",
     "correr.copiar_error": "Could not copy. Select the block and copy it manually.",
-    "correr.ficha": "Python 3.12 or Docker · MIT License · 92 Python tests and 13 web tests",
+    "correr.ficha": "Python 3.12 or Docker · MIT License · 95 Python tests and 13 web tests",
 
     "pie.autor_prog": "Yoner Isaza · Systems Engineering, University of La Guajira",
     "pie.docente": "Instructor: Eduardo Sierra Fragozo",
