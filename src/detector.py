@@ -37,6 +37,15 @@ from src.validator import (
     VehicleType,
 )
 
+# Constantes del panel de tiempos y etiquetas dibujados sobre el cuadro.
+# Viven aquí por excepción explícita del brief W3 (src/config.py no está en los archivos permitidos).
+OVERLAY_FONT_REF_WIDTH_PX = 1200
+OVERLAY_FONT_MAX_SCALE = 0.45
+OVERLAY_FONT_MIN_SCALE = 0.3
+OVERLAY_PANEL_MIN_WIDTH_PX = 360
+OVERLAY_PANEL_PADDING_PX = 6
+OVERLAY_PANEL_ORIGIN_PX = 10
+
 
 @dataclass(frozen=True)
 class DetectionBBox:
@@ -482,6 +491,12 @@ class ALPRPipeline:
         consensus: ConsensusResult | None,
     ) -> None:
         """Dibuja overlays nítidos de telemetría vial de misión crítica (anti-AI slop)."""
+        frame_width = frame.shape[1]
+        font_scale = max(
+            OVERLAY_FONT_MIN_SCALE,
+            min(OVERLAY_FONT_MAX_SCALE, frame_width / OVERLAY_FONT_REF_WIDTH_PX),
+        )
+
         # Bounding boxes sobrios para cada detección
         for det in detections:
             b = det.bbox
@@ -495,7 +510,7 @@ class ALPRPipeline:
                 label = f"{plate_text} [{det.vehicle_type}] respaldo OCR:{det.ocr_confidence:.2f}"
             else:
                 label = f"{plate_text} [{det.vehicle_type}] {det.ocr_confidence:.2f}"
-            (lw, lh), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)
+            (lw, lh), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 1)
             cv2.rectangle(
                 frame,
                 (b.x1, max(0, b.y1 - lh - 8)),
@@ -508,25 +523,36 @@ class ALPRPipeline:
                 label,
                 (b.x1 + 4, max(lh + 2, b.y1 - 4)),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.5,
+                font_scale,
                 (243, 244, 246),
                 1,
                 cv2.LINE_AA,
             )
 
-        # Panel de telemetría superior izquierdo
+        # Panel de tiempos superior izquierdo (solo si hay ancho suficiente)
+        if frame_width < OVERLAY_PANEL_MIN_WIDTH_PX:
+            return
+
         telemetry_text = (
             f"FPS: {latency.fps:4.1f} | YOLO: {latency.yolo_ms:5.1f}ms | "
             f"CV: {latency.preprocessor_ms:5.1f}ms | OCR: {latency.ocr_ms:5.1f}ms"
         )
-        cv2.rectangle(frame, (10, 10), (520, 36), (17, 19, 26), -1)
-        cv2.rectangle(frame, (10, 10), (520, 36), (30, 34, 48), 1)
+        (tw, th), baseline = cv2.getTextSize(
+            telemetry_text, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 1
+        )
+        x1 = OVERLAY_PANEL_ORIGIN_PX
+        y1 = OVERLAY_PANEL_ORIGIN_PX
+        pad = OVERLAY_PANEL_PADDING_PX
+        x2 = x1 + tw + 2 * pad
+        y2 = y1 + th + baseline + 2 * pad
+        cv2.rectangle(frame, (x1, y1), (x2, y2), (17, 19, 26), -1)
+        cv2.rectangle(frame, (x1, y1), (x2, y2), (30, 34, 48), 1)
         cv2.putText(
             frame,
             telemetry_text,
-            (16, 28),
+            (x1 + pad, y1 + pad + th),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.45,
+            font_scale,
             (243, 244, 246),
             1,
             cv2.LINE_AA,
