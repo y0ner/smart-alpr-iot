@@ -1,307 +1,257 @@
 <div align="center">
-
-![Smart ALPR IoT Banner](https://capsule-render.vercel.app/api?type=waving&color=1e293b&height=250&section=header&text=Smart%20ALPR%20IoT&fontSize=80&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Lectura%20de%20placas%20vehiculares%20con%20visi%C3%B3n%20artificial%20e%20IoT&descAlignY=55&descSize=20)
-
-[![Sitio Web](https://img.shields.io/badge/Sitio%20Web-smart--alpr--iot.vercel.app-blue?style=for-the-badge&logo=vercel)](https://smart-alpr-iot.vercel.app)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/y0ner/smart-alpr-iot/blob/main/notebooks/entrenamiento_y_metricas.ipynb)
-[![Estado del Proyecto](https://img.shields.io/badge/Estado-Activo-success?style=for-the-badge)](https://github.com/y0ner/smart-alpr-iot)
-[![Mantenimiento](https://img.shields.io/badge/Mantenimiento-Continuo-blue?style=for-the-badge)](https://github.com/y0ner/smart-alpr-iot)
-[![Stack](https://img.shields.io/badge/Stack-Python%20%C2%B7%20YOLO%20%C2%B7%20EasyOCR-orange?style=for-the-badge)](https://github.com/y0ner/smart-alpr-iot)
-
-[![Python 3.12](https://img.shields.io/badge/Python-3.12.3-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![OpenCV](https://img.shields.io/badge/OpenCV-4.10.0-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.4.1-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Ultralytics YOLO](https://img.shields.io/badge/YOLO-v8%20%2F%2011-00FFFF?logo=yolo&logoColor=black)](https://docs.ultralytics.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-3.45-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Code Style](https://img.shields.io/badge/Linter-Ruff-black)](https://astral.sh/ruff)
-[![Tests](https://img.shields.io/badge/Tests-92%20Python%20%2B%2010%20Web%20Passing-10B981?logo=pytest&logoColor=white)](https://github.com/y0ner/smart-alpr-iot)
-
+  <img src="website/favicon.svg" width="96" alt="Smart ALPR IoT icon" />
+  <h2>Smart ALPR IoT</h2>
+  <h4>Local Colombian license plate reading with computer vision, OCR, and SQLite access logging</h4>
+  <p>
+    <a href="https://github.com/y0ner/smart-alpr-iot/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/y0ner/smart-alpr-iot" alt="Release" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/y0ner/smart-alpr-iot" alt="License" /></a>
+    <a href="https://www.python.org/downloads/release/python-3120/"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12" /></a>
+  </p>
+  <p><b>English</b> · <a href="README.es.md">Español</a></p>
+  <p>
+    <a href="#screenshots">Screenshots</a> ·
+    <a href="#what-it-does">What it does</a> ·
+    <a href="#how-it-works">How it works</a> ·
+    <a href="#results">Results</a> ·
+    <a href="#run-it">Run it</a> ·
+    <a href="#train-yolo">Train YOLO</a> ·
+    <a href="#project-structure">Structure</a> ·
+    <a href="#privacy">Privacy</a> ·
+    <a href="#roadmap">Roadmap</a> ·
+    <a href="#contributing">Contributing</a> ·
+    <a href="#credits">Credits</a> ·
+    <a href="#license">License</a>
+  </p>
+  <p>
+    <a href="https://smart-alpr-iot.vercel.app">Website</a> ·
+    <a href="CHANGELOG.md">Changelog</a> ·
+    <a href="https://github.com/y0ner/smart-alpr-iot/issues">Contact</a>
+  </p>
+  <p>Current version: <b>1.0.0</b></p>
 </div>
 
-> **Sistema Inteligente de Lectura y Reconocimiento de Placas Vehiculares (ALPR / ANPR) con Control de Acceso y Tiempo de Permanencia en Tiempo Real**  
-> *Internet de las Cosas, Grupo A3 — Docente: Eduardo Luis Sierra Fragozo*  
-> *Facultad de Ingeniería — Programa de Ingeniería de Sistemas — Universidad de La Guajira (Riohacha, noviembre de 2026)*  
-> *Autores: Yoner De Jesus Isaza Vides y Kerlon Andres Causado Ojeda*  
-> **Sitio Web:** [https://smart-alpr-iot.vercel.app](https://smart-alpr-iot.vercel.app) · **Cuaderno Colab:** [entrenamiento_y_metricas.ipynb](https://colab.research.google.com/github/y0ner/smart-alpr-iot/blob/main/notebooks/entrenamiento_y_metricas.ipynb)
+> [!NOTE]
+> **No downloadable binary:** release `v1.0.0` distributes the source code only. Run it locally with `./run.sh` or Docker Compose (see [Run it](#run-it)).
 
----
+## Screenshots
 
-## 📌 Descripción del Sistema
+<p align="center">
+  <img src="docs/screenshots/feature-graphic.png" width="820" alt="Smart ALPR IoT feature graphic summarizing the pipeline and measured results" />
+</p>
 
-**Smart ALPR IoT** es una solución de ingeniería de visión artificial de grado industrial diseñada para automatizar el control de acceso, auditoría de ocupación y tarificación en estacionamientos y perímetros de seguridad (caso de estudio: **Centro Comercial Viva Wajiira** y **Campus Principal Universidad de La Guajira** en Riohacha).
+<p align="center">
+  <img src="docs/screenshots/web/1.png" width="410" alt="Website overview page" />
+  <img src="docs/screenshots/web/2.png" width="410" alt="Figure 1: crop height and format experiment chart on the website" />
+</p>
 
-El sistema sustituye las planillas manuales de papel y tiquetes de código de barras mediante un pipeline híbrido y determinista:
-1. **Detección Convolucional:** Localización de la matrícula mediante redes neuronales profundas (Ultralytics YOLO) con respaldo de análisis morfológico de contornos por gradientes Sobel.
-2. **Procesamiento Clásico de Señales:** Normalización fotométrica con margen de seguridad ($12\%$), escalado bicúbico ($3.0\times$), filtrado bilateral preservador de contornos, binarización dual (Otsu global y Gaussiana adaptativa), morfología rectangular para eliminación de pernos de sujeción y alineación afín (*deskewing*).
-3. **Reconocimiento Óptico (OCR):** Extracción de secuencias alfanuméricas mediante arquitectura híbrida CRNN (ResNet + BiLSTM + CTC).
-4. **Validación Sintáctica Colombiana:** Autómata determinista con corrección heurística posicional (`AAA000` para carros y `AAA00A` para motos) resolviendo ambigüedades comunes de OCR (`0/O`, `1/I`, `2/Z`, `5/S`, `8/B`).
-5. **Filtrado por Votación Temporal:** Búfer deslizante de mayoría cualificada ($N=7, k=4$) con periodo de enfriamiento (*cooldown* de 15 s) para inmunidad ante vibraciones y cuadros transitorios corruptos.
-6. **Persistencia Transaccional ACID:** Repositorio relacional SQLite con llaves foráneas, registro inteligente de alternancia (`ENTRADA` / `SALIDA`) y cálculo exacto de tiempo de permanencia en minutos y horas.
-7. **Consola de Telemetría SCADA:** Interfaz de usuario industrial en modo oscuro técnico (`#090A0F`), sin clichés estéticos (*anti-AI slop*), con visor en vivo del pipeline morfológico de 5 etapas, auditoría en tiempo real y laboratorio analítico con demostración matemática 3x3 y benchmark experimental A/B.
+<p align="center">
+  <img src="docs/screenshots/web/3.png" width="410" alt="Measured results table for the 11 sample photos on the website" />
+  <img src="docs/screenshots/web/4.png" width="410" alt="Interactive OpenCV.js preprocessing lab on the website" />
+</p>
 
----
+<p align="center">
+  <img src="docs/screenshots/consola/1.png" width="410" alt="Streamlit console: live monitoring view" />
+  <img src="docs/screenshots/consola/2.png" width="410" alt="Streamlit console: entry and exit access log view" />
+</p>
 
-## 🏗️ Arquitectura del Pipeline de Visión
+<p align="center">
+  <img src="docs/screenshots/consola/3.png" width="410" alt="Streamlit console: A/B benchmark lab view" />
+</p>
+
+## What it does
+
+- **Detects** license plate regions using Ultralytics YOLO when `models/best.pt` is present; without those weights, it falls back to Sobel edge gradients and contour filtering.
+- **Cleans** each crop by adding a margin, normalizing height to 140 px, and converting to grayscale for OCR (while also computing bilateral filtering, Otsu and proportional adaptive thresholding, morphology, and deskewing for visual inspection).
+- **Reads** plate characters locally on CPU with EasyOCR.
+- **Corrects** common OCR confusions to match Colombian plate formats: `AAA000` for cars and `AAA00A` for motorcycles.
+- **Votes** across video frames with a sliding window (4 matching readings out of 7 frames) and a 15 s cooldown per plate to suppress transient errors and duplicate logs.
+- **Logs** vehicle entries, exits, and dwell time in a local SQLite database (`db/schema.sql`), exposed through a Streamlit console with live monitoring, access log, and A/B benchmark lab views.
+
+## How it works
 
 ```mermaid
 flowchart TD
-    Sensor["Cámara IP / Sensor CMOS (H × W × 3)"] --> Letterbox["Normalización & Tensorización (1 × 3 × 640 × 640)"]
-    Letterbox --> YOLO["Detector YOLOv8/11 (Backbone C2f + PANet + Head)"]
-    YOLO --> BBox["Bounding Box + Margen 12% + Escalado Bicúbico 3x"]
-    BBox --> Gray["Luminancia ITU-R BT.601 (Grises)"]
-    Gray --> Bilateral["Filtro Bilateral (Preserva Bordes: d=11, σ=17)"]
-    Bilateral --> Binary["Binarización Dual (Otsu + Adaptativa Gaussiana)"]
-    Binary --> Morph["Morfología (Apertura 3x3 Pernos + Cierre 3x2 Trazos)"]
-    Morph --> Deskew["Deskewing / Rotación Afín M(θ)"]
-    Deskew --> OCR["EasyOCR (CRNN: ResNet + BiLSTM + Decodificador CTC)"]
-    OCR --> Validador["Validador Sintáctico Colombiano (Heurística Posicional)"]
-    Validador --> Voter["Búfer de Votación Temporal (Ventana N=7, k=4, Cooldown 15s)"]
-    Voter --> SQLite["Persistencia SQLite ACID (vehiculos + accesos + permanencia)"]
-    SQLite --> SCADA["Consola SCADA Industrial (Streamlit Dark Telemetry)"]
+    Input["Image, video, or camera frame"] --> Detect["Plate detection (YOLO best.pt or Sobel fallback)"]
+    Detect --> Crop["Crop with margin + normalize height to 140 px"]
+    Crop --> Gray["Grayscale conversion (OCR input)"]
+    Gray --> OCR["EasyOCR text extraction"]
+    OCR --> Validate["Colombian format validator (AAA000 / AAA00A)"]
+    Validate --> Vote["Temporal voting (4 of 7 frames, 15 s cooldown)"]
+    Vote --> DB["Local SQLite database (vehicles + accesses)"]
+    DB --> UI["Streamlit console (monitoring, access log, A/B lab)"]
 ```
 
----
+For inspection and diagnostics, `src/preprocessor.py` also generates the intermediate bilateral filter, Otsu, proportional adaptive threshold, morphological opening/closing, and deskewed views used in the Streamlit console and the browser-based OpenCV.js lab.
 
-## 📂 Estructura del Repositorio
+## Results
 
-El proyecto sigue una estructura modular y desacoplada con estricto tipado estático (`typing`):
+All measurements below were run on CPU over the **11 real photos** in `data/samples/placas_de_prueba/` (9 distinct Colombian plates; three photos show the same vehicle). The photos were downloaded from the internet (**source pending citation**) and do not form an independent test set. Because YOLO is **not trained yet** (no `models/best.pt`), every measurement uses the Sobel edge fallback detector.
 
-```text
-smart-alpr-iot/
-├── .agents/                          # Configuración de agentes autónomos y estándares UI
-│   ├── rules/
-│   │   └── industrial-ui-standard.md # Reglas de diseño industrial Anti-AI Slop
-│   └── skills/                       # Skills profesionales integradas
-│       ├── frontend-design/
-│       └── ui-ux-pro-max/
-├── AGENTS.md                         # Manual operativo para agentes de IA en el repositorio
-├── data/                             # Repositorio de datos estructurados
-│   ├── processed/                    # Capturas procesadas con evidencia fotográfica
-│   ├── raw/                          # Muestras crudas de video y cámaras
-│   └── samples/                      # Muestras sintéticas y placas reales de prueba
-│       └── placas_de_prueba/         # Lote de matrículas colombianas descargadas
-│           └── verdad.csv            # Verdad de referencia etiquetada para benchmark
-├── db/                               # Persistencia y esquema relacional
-│   ├── schema.sql                    # Definición DDL de tablas e índices SQLite
-│   └── smart_alpr.db                 # Base de datos local (se crea al iniciar; no se versiona)
-├── docs/                             # Documentación técnica y académica formal
-│   ├── agentes/                      # Sistema de delegación y briefs de trabajo
-│   │   └── briefs/                   # Especificaciones de tareas por rama
-│   ├── analisis_tecnico_A_E.md       # Secciones A a E completas (Rúbrica oficial 1.2 pts)
-│   ├── ficha_cliente.md              # Contexto de negocio: Viva Wajiira y Uniguajira
-│   ├── Guia_paso_a_paso_proyectos.pdf
-│   └── Proyecto_final_Vision_Artificial.pdf
-├── models/                           # Pesos de redes neuronales (YOLO *.pt, *.onnx)
-├── notebooks/                        # Laboratorio de experimentación en la nube
-│   └── entrenamiento_y_metricas.ipynb # Notebook ejecutable en Google Colab con GPU
-├── src/                              # Código fuente del sistema
-│   ├── __init__.py
-│   ├── app.py                       # Consola SCADA / Telemetría vial (Streamlit)
-│   ├── benchmark_ab.py              # Evaluación A/B (Modo A vs Modo B) y análisis de umbrales
-│   ├── config.py                    # Hiperparámetros globales y rutas canónicas
-│   ├── db.py                        # Capa DAO / Repositorio SQLite transaccional
-│   ├── detector.py                  # Pipeline ALPR: YOLO + EasyOCR + Telemetría
-│   ├── math_proof.py                # Demostración matemática analítica 3x3 vs OpenCV
-│   ├── preprocessor.py              # Pipeline clásico OpenCV de 7 etapas
-│   └── validator.py                 # Validador colombiano y buffer de votación
-├── tests/                            # Suite integral de pruebas unitarias (Pytest)
-│   ├── __init__.py
-│   ├── test_app.py                  # Pruebas de UI, CSS y dockerización
-│   ├── test_db.py                   # Pruebas de persistencia, integridad y permanencia
-│   ├── test_detector.py             # Pruebas de integración del detector y OCR
-│   ├── test_preprocessor.py         # Pruebas de filtros, morfología y paridad 3x3
-│   ├── test_scaffolding.py          # Pruebas de entorno y estructura de archivos
-│   └── test_validator.py            # Pruebas de sintaxis colombiana y buffer de votación
-├── website/                          # Sitio web estático ES/EN con laboratorio OpenCV.js
-├── docker-compose.yml                # Orquestación de contenedores Docker
-├── Dockerfile                        # Imagen base optimizada Debian/Python 3.12
-├── LICENSE                           # Licencia MIT del proyecto
-├── requirements.txt                  # Dependencias de producción y desarrollo
-├── run.sh                            # Script bash universal de inicialización
-└── README.md                         # Documentación principal del sistema
-```
+- **Previous pipeline (2026-11-27):** **0/11** exact matches, 2.5–15.9 s per photo.
+- **Current pipeline (2026-11-28):** **6/11** exact matches, **0.4–2.2 s** per photo (mean **1.2 s**).
 
----
+### Crop height and OCR format experiment
 
-## 🗄️ Modelo Relacional de Base de Datos
+Same detector boxes from 2026-11-27, changing only the image passed to EasyOCR:
 
-El motor de persistencia SQLite opera con integridad referencial estricta (`PRAGMA foreign_keys = ON;`) bajo el siguiente esquema:
+| Image sent to EasyOCR | Exact matches | Total OCR time |
+|---|---|---|
+| Previous binary output (adaptive + morphology) | 0/11 | 125 s |
+| Color crop (3x upscale) | 4/11 | 137 s |
+| Grayscale 120 px | 3/11 | 36 s |
+| **Grayscale 140 px (chosen)** | **6/11** | **34 s** |
+| Grayscale 180 px | 5/11 | 52 s |
+| Grayscale 140 px + Otsu | 4/11 | 23 s |
+| Grayscale 140 px + proportional adaptive | 3/11 | 23 s |
 
-```mermaid
-erDiagram
-    VEHICULOS ||--o{ ACCESOS : "genera"
-    VEHICULOS {
-        string placa PK "Matrícula validada (ej. ABC123)"
-        string tipo "CHECK(tipo IN ('CARRO', 'MOTO'))"
-        timestamp creado_en "DEFAULT CURRENT_TIMESTAMP"
-    }
-    ACCESOS {
-        integer id PK "AUTOINCREMENT"
-        string placa FK "REFERENCES vehiculos(placa)"
-        timestamp momento "DEFAULT CURRENT_TIMESTAMP"
-        string sentido "CHECK(sentido IN ('ENTRADA', 'SALIDA'))"
-        real confianza "Certeza media del OCR [0.0 - 1.0]"
-        string ruta_captura "Ruta en data/processed/ de la imagen"
-        boolean preprocesado "DEFAULT 1"
-    }
-```
+### Per-photo summary (current pipeline, 2026-11-28)
 
-- **Índices de Alto Rendimiento:**
-  - `idx_accesos_placa_momento`: Optimiza la búsqueda del último sentido y el cálculo de permanencia: `(placa, momento DESC)`.
-  - `idx_accesos_momento`: Agiliza las consultas agregadas por rango horario y aforo en tiempo real.
+Results with the current preprocessed grayscale input (reproducible with `python -m src.benchmark_ab`):
 
----
+| Photo | True plate | Reading | Result |
+|---|---|---|---|
+| `placa_bogota_AGH430.jpg` | `AGH430` | `AGH430` | Pass |
+| `placa_bogota_AGH430_b.jpg` | `AGH430` | `AGH430` | Pass |
+| `placa_bogota_AGH430_c.jpg` | `AGH430` | `AGH430` | Pass |
+| `placa_bogota_AHB965.jpg` | `AHB965` | `STFC` | Fail |
+| `placa_cartagena_WGL451.jpg` | `WGL451` | `LOC10A` | Fail |
+| `placa_dosquebradas_SJS444.jpg` | `SJS444` | `ISU544` | Fail |
+| `placa_itagui_TKI033.jpg` | `TKI033` | `TKI033` | Pass |
+| `placa_medellin_WHK086.jpg` | `WHK086` | `RHK086` | Fail |
+| `placa_popayan_EMY923.jpg` | `EMY923` | *(no reading)* | Fail |
+| `placa_sevilla_NOJ122.jpg` | `NOJ122` | `NOJ122` | Pass |
+| `placa_sonson_LFB645.jpg` | `LFB645` | `LFB645` | Pass |
 
-## 🚀 Puesta en Marcha Rápida (Linux Mint / Ubuntu)
+Failures happen mostly on white public-service plates (`WGL451`, `SJS444`, and `WHK086` read as `RHK086`), a plate with a cable across it (`AHB965`), and a scene with no reading (`EMY923`). See the full technical breakdown in [docs/analisis_tecnico_A_E.md](docs/analisis_tecnico_A_E.md) (in Spanish).
 
-### 1. Clonar el repositorio
+## Run it
+
+**Stack** (from `requirements.txt`): Python 3.12, OpenCV >= 4.10, EasyOCR >= 1.7.2, Ultralytics >= 8.3, NumPy 1.x (`>=1.26,<2.0`), Streamlit >= 1.39, SQLite, and Docker.
+
+### Local launch
+
 ```bash
-git clone https://github.com/y0ner/smart-alpr-iot.git
-cd smart-alpr-iot
-git checkout dev
+git clone https://github.com/y0ner/smart-alpr-iot
+cd smart-alpr-iot && ./run.sh
 ```
 
-### 2. Configurar el entorno virtual Python 3.12
+On the first run, `run.sh` creates `.venv`, installs dependencies from `requirements.txt`, ensures the `data/raw`, `data/processed`, `data/samples`, `db`, and `models` directories exist, and starts Streamlit at `http://localhost:8501`.
+
+### Docker Compose
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
+docker compose up -d
 ```
 
-### 3. Ejecutar análisis estático y suite de pruebas automatizadas
+Docker builds the image from `Dockerfile` (`python:3.12-slim`), runs container `smart_alpr_iot_console` on port `8501`, checks `/_stcore/health`, and mounts `./data`, `./db`, and `./models` so records and weights persist. Stop it with `docker compose down`.
+
+### Tests, linter, and scripts
+
+The repository includes **92 Python tests** (`pytest`) and **10 website tests** (`node --test`), checked with Ruff:
+
 ```bash
-# Verificar ausencia de warnings con Ruff
 .venv/bin/ruff check src tests
-
-# Ejecutar las 92 pruebas unitarias de Python
 .venv/bin/python -m pytest -q tests
-
-# Ejecutar las 10 pruebas del sitio web
 node --test website/tests/*.test.mjs
 ```
 
-### 4. Lanzar la consola SCADA de telemetría industrial
+Additional analysis scripts:
+
 ```bash
-# Opción A: Mediante el script universal de inicio
-./run.sh
-
-# Opción B: Directamente con Streamlit
-streamlit run src/app.py --server.port 8501 --server.address 0.0.0.0
+.venv/bin/python -m src.benchmark_ab
+.venv/bin/python src/math_proof.py
 ```
-Abra su navegador web en `http://localhost:8501`.
 
-### 5. Sitio web estático (laboratorio OpenCV.js)
-Disponible en producción en [https://smart-alpr-iot.vercel.app](https://smart-alpr-iot.vercel.app). Para visualizarlo en local:
+### Local website
+
+The public site is hosted at [smart-alpr-iot.vercel.app](https://smart-alpr-iot.vercel.app). To preview it locally:
+
 ```bash
 cd website && python3 -m http.server 8000
 ```
-Abra su navegador web en `http://localhost:8000`.
 
----
+Then open `http://localhost:8000`.
 
-## 🐳 Despliegue con Docker y Docker Compose
+## Train YOLO
 
-El sistema incluye contenedorización completa lista para despliegue en servidores perimetrales (NVIDIA Jetson, Intel NUC o servidores x86):
+YOLO is **not trained yet**. Without `models/best.pt`, `src/detector.py` automatically falls back to Sobel edge gradients and contour filtering.
 
-### 1. Construir e iniciar el contenedor en segundo plano
-```bash
-docker compose up -d --build
+To train a detector on your own labeled dataset using a GPU in Google Colab:
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/y0ner/smart-alpr-iot/blob/main/notebooks/entrenamiento_y_metricas.ipynb)
+
+The notebook (`notebooks/entrenamiento_y_metricas.ipynb`) trains Ultralytics YOLO, evaluates it on the validation split, and exports the weights file **`models/best.pt`**. Place `best.pt` inside the local `models/` directory so the pipeline loads YOLO instead of the Sobel fallback.
+
+## Project structure
+
+```text
+smart-alpr-iot/
+├── .github/                          # PR template and CI workflow (Ruff + pytest)
+├── data/
+│   ├── processed/                    # Saved captures of logged readings
+│   ├── raw/                          # Input videos or images
+│   └── samples/
+│       └── placas_de_prueba/         # 11 sample photos and verdad.csv labels
+├── db/
+│   └── schema.sql                    # SQLite relational schema
+├── docs/
+│   ├── analisis_tecnico_A_E.md       # Technical analysis (sections A-E)
+│   ├── ficha_cliente.md              # Academic problem context
+│   ├── diseno/                       # Website design mockups
+│   └── informe/                      # University report (DOCX and PDF)
+├── models/                           # Place trained YOLO weights (best.pt) here
+├── notebooks/
+│   └── entrenamiento_y_metricas.ipynb
+├── src/
+│   ├── app.py                        # Streamlit console
+│   ├── benchmark_ab.py               # Measured A/B benchmark script
+│   ├── config.py                     # Centralized paths and hyperparameters
+│   ├── db.py                         # SQLite access layer and dwell time
+│   ├── detector.py                   # YOLO / Sobel fallback + EasyOCR pipeline
+│   ├── math_proof.py                 # 3x3 Sobel convolution check vs. OpenCV
+│   ├── preprocessor.py               # Normalization, grayscale, and inspection stages
+│   └── validator.py                  # Colombian format validator and voting buffer
+├── tests/                            # 92 pytest tests
+├── website/                          # Static ES/EN site with OpenCV.js lab (10 Node tests)
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── run.sh
+├── AGENTS.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+└── README.es.md
 ```
 
-### 2. Verificar el estado del servicio y healthcheck
-```bash
-docker compose ps
-docker logs -f smart-alpr-scada
-```
+## Privacy
 
-### 3. Detener el contenedor preservando los datos
-```bash
-docker compose down
-```
-> **Persistencia de Datos:** El volumen `./db:/app/db` y `./data:/app/data` garantiza que los registros de base de datos SQLite y las imágenes procesadas se mantengan intactos tras reiniciar o actualizar el contenedor.
+- All detection, OCR, validation, and logging in the Python app run locally on your machine. No images, plates, or access records are sent to external OCR APIs, analytics, or telemetry services.
+- Saved captures and the SQLite database stay inside `data/processed/` and `db/` (or the corresponding bind-mounted directories under Docker Compose).
+- On the static website, `opencv-4.10.0.js` is served from the site itself and loaded only when you request it; uploaded images are processed directly in your browser without leaving your device.
 
----
+## Roadmap
 
-## 🔬 Scripts de Laboratorio y Reto Extra
+- Train YOLO weights (`models/best.pt`) with the Colab notebook and measure detection on labeled local data.
+- Improve OCR accuracy on white public-service plates.
+- Cite the original source of the 11 downloaded sample photos.
 
-El repositorio incluye herramientas analíticas de ejecución independiente:
+## Contributing
 
-```bash
-# 1. Demostración Matemática 3x3 (Sobel Gx manual vs OpenCV filter2D):
-python3 src/math_proof.py
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for environment setup, branch rules (`dev` for integration, `main` for stable releases), commit conventions, data rules, and required checks before opening a pull request.
 
-# 2. Evaluación Experimental A/B:
-python3 -m src.benchmark_ab
-```
+## Credits
 
-### Resumen de Resultados del Benchmark A/B (Medición Real)
+- **Author:** Yoner De Jesus Isaza Vides (Yoner Isaza)
+- **Institution:** Universidad de La Guajira — Ingeniería de Sistemas
+- **Course:** Internet de las Cosas (Grupo A3)
+- **Instructor:** Eduardo Luis Sierra Fragozo
+- **Location and date:** Riohacha, November 2026
+- **Sample photos:** downloaded from the internet; source pending citation.
 
-Conjunto evaluado: 11 fotos de 9 placas distintas en `data/samples/placas_de_prueba` (tres corresponden al mismo vehículo), descargadas de internet (fuente pendiente de citar; no constituyen un conjunto de prueba independiente). Detector evaluado: respaldo por bordes (no hay pesos YOLO).
+## License
 
-| Medida | Antes (2026-11-27) | Después, Modo A (recorte sin procesar) | Después, Modo B (con preprocesamiento) |
-|---|---|---|---|
-| Aciertos exactos | 0/11 (pipeline) y 4/11 (recorte ×3) | 6/11 | 6/11 |
-| CER medio | sin medir | 37,88 % | 34,85 % |
-| Tiempo por foto (CPU) | 2,5 – 15,9 s | 1,85 s promedio | 1,20 s promedio (0,4 – 2,2 s) |
+MIT License — see [LICENSE](LICENSE).
 
-*Fuente del "después": reproducible mediante `python -m src.benchmark_ab` (medición 2026-11-28). El tiempo del Modo A incluye la carga de EasyOCR en la primera foto.*
-
-- **Paridad Matemática:** Diferencia absoluta entre la convolución analítica en bucles Python y `cv2.filter2D` = **$0.0 \times 10^0$ (Error Cero)**.
-- **Sensibilidad del Detector YOLO:** Sin medir con datos locales; la curva Precisión/Recall (P/R) real y el análisis de umbral se obtienen desde el cuaderno de Google Colab ([entrenamiento_y_metricas.ipynb](https://colab.research.google.com/github/y0ner/smart-alpr-iot/blob/main/notebooks/entrenamiento_y_metricas.ipynb)) una vez entrenados los pesos del modelo.
-
----
-
-## 📊 Vistas de la Consola Industrial SCADA
-
-La interfaz desarrollada en `src/app.py` dispone de 3 consolas operativas:
-
-1. **🔴 MONITOREO PERIMETRAL EN VIVO:**
-   - Visualizador de cámara con telemetría sobreimpresa (FPS, Timestamp UTC, Latencia del pipeline en milisegundos).
-   - Renderizador dinámico de **placa vehicular con estética física colombiana** (chapa amarilla reflectiva, borde negro perimetral y tornillos de fijación).
-   - Selector directo 1-Click de **placas reales colombianas descargadas** (Medellín, Bogotá, Cartagena, Dosquebradas, Sonsón, etc.).
-   - **Comparador visual del pipeline morfológico de 5 etapas:** Original $\to$ Grises $\to$ Filtro Bilateral $\to$ Binarización Adaptativa $\to$ Morfología / Deskewing.
-2. **📋 AUDITORÍA Y CONTROL DE ACCESO:**
-   - Indicadores en vivo: vehículos dentro del parqueadero, carros y motos dentro, accesos de hoy y confianza media de las lecturas.
-   - Tabla transaccional en tiempo real conectada a SQLite con filtros de búsqueda por placa y orden cronológico.
-3. **🔬 LABORATORIO DE INFERENCIA Y VISIÓN:**
-   - Ejecución interactiva de la demostración matemática 3x3.
-   - Simulador experimental de benchmark A/B (Modo A vs Modo B) con cálculo en vivo de distancias de Levenshtein y Character Error Rate (CER).
-
----
-
-## 📋 Plan de Desarrollo por Etapas (Roadmap Oficial)
-
-- [x] **Etapa 0:** Skills de diseño profesional (`ui-ux-pro-max`, `frontend-design`), scaffolding oficial, entorno Python `.venv`, Dockerfile y linters.
-- [x] **Etapa 1:** Ficha de cliente empresarial (Riohacha, La Guajira) y capa relacional SQLite (`db/schema.sql` y `src/db.py`).
-- [x] **Etapa 2:** Validación de placa colombiana (Carro/Moto), corrección heurística posicional y búfer de votación multi-cuadro.
-- [x] **Etapa 3:** Pipeline de visión clásica OpenCV, extracción morfológica y demostración matemática 3x3 paso a paso.
-- [x] **Etapa 4:** Motor de inferencia YOLO + EasyOCR, latencias, benchmark A/B (reto extra +0.5) y notebook Colab con GPU.
-- [x] **Etapa 5:** Interfaz de control SCADA/Telemetría en tiempo real (`src/app.py`) y `Dockerfile` / `docker-compose.yml` para correr la consola en un contenedor.
-- [x] **Etapa 6:** Documentación técnica completa (Secciones A a E), casos de falla medidos sobre las fotos de muestra y entrega final.
-
----
-
-## 👥 Autores y Créditos Académicos
-
-* **Autores:** Yoner De Jesus Isaza Vides y Kerlon Andres Causado Ojeda
-* **Docente:** Eduardo Luis Sierra Fragozo
-* **Asignatura:** Internet de las Cosas, Grupo A3
-* **Institución:** Universidad de La Guajira (Uniguajira)
-* **Facultad:** Facultad de Ingeniería
-* **Programa:** Ingeniería de Sistemas
-* **Ubicación y Fecha:** Riohacha, noviembre de 2026
-
----
-
-## 📄 Licencia
-
-Licencia MIT: ver [LICENSE](LICENSE).  
-Copyright (c) 2026 Yoner De Jesus Isaza Vides y Kerlon Andres Causado Ojeda.
-
----
-
-<div align="center">
-  <i>Desarrollado y mantenido con estándares de calidad técnica por Yoner De Jesus Isaza Vides y Kerlon Andres Causado Ojeda</i>
-</div>
+Copyright (c) 2026 Yoner De Jesus Isaza Vides.
