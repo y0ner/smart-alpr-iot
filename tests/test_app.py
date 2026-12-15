@@ -86,7 +86,8 @@ def test_render_header_invokes_markdown() -> None:
         mock_markdown.assert_called_once()
         args, kwargs = mock_markdown.call_args
         html_fallback = args[0]
-        assert "SMART ALPR IOT" in html_fallback
+        assert "Smart ALPR IoT · Consola de acceso" in html_fallback
+        assert "Riohacha, La Guajira · Universidad de La Guajira" in html_fallback
         assert "Detector de respaldo" in html_fallback
         assert "badge-alert" in html_fallback
         assert "ONLINE" not in html_fallback
@@ -101,6 +102,16 @@ def test_render_header_invokes_markdown() -> None:
         assert "badge-ok" in html_yolo
         assert "ONLINE" not in html_yolo
         assert "-prod" not in html_yolo
+
+
+def test_render_header_without_inflated_terms() -> None:
+    """Verifica que el HTML de la cabecera no contenga 'SCADA' ni 'TELEMETR'."""
+    for yolo_loaded in (False, True):
+        with patch("streamlit.markdown") as mock_markdown:
+            render_header(yolo_loaded=yolo_loaded)
+            html_upper = mock_markdown.call_args[0][0].upper()
+            assert "SCADA" not in html_upper
+            assert "TELEMETR" not in html_upper
 
 
 def test_get_alpr_system_instances(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
