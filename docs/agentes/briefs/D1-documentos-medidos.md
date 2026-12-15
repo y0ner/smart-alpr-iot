@@ -18,10 +18,10 @@
 
 ### Créditos correctos (dados por el humano)
 
-- **Autores:** Yoner De Jesus Isaza Vides y Kerlon Andres Causado Ojeda (escríbelos exactamente así).
+- **Autores:** Yoner De Jesus Isaza Vides (escríbelos exactamente así).
 - **Docente:** Eduardo Luis Sierra Fragozo.
 - **Asignatura:** Internet de las Cosas, Grupo A3. Universidad de La Guajira, Facultad de Ingeniería, Ingeniería de Sistemas, Riohacha, noviembre de 2026.
-- **Licencia:** MIT. `Copyright (c) 2026 Yoner De Jesus Isaza Vides y Kerlon Andres Causado Ojeda`.
+- **Licencia:** MIT. `Copyright (c) 2026 Yoner De Jesus Isaza Vides`.
 
 ### Enlaces
 

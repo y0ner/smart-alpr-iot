@@ -412,3 +412,22 @@ export const medicion = {
     ]
   }
 };
+
+/**
+ * Experimento del 2026-11-27 (docs/analisis_tecnico_A_E.md, sección D.3):
+ * mismas cajas del detector, cambiando solo la imagen que recibe EasyOCR.
+ * "elegida" marca la configuración que quedó en src/preprocessor.py.
+ */
+export const experimentoAltura = {
+  fecha: "2026-11-27",
+  total: 11,
+  filas: [
+    { clave: "binaria_anterior", aciertos: 0, segundosOcr: 125, elegida: false },
+    { clave: "color_x3", aciertos: 4, segundosOcr: 137, elegida: false },
+    { clave: "grises_120", aciertos: 3, segundosOcr: 36, elegida: false },
+    { clave: "grises_140", aciertos: 6, segundosOcr: 34, elegida: true },
+    { clave: "grises_180", aciertos: 5, segundosOcr: 52, elegida: false },
+    { clave: "otsu_140", aciertos: 4, segundosOcr: 23, elegida: false },
+    { clave: "adaptativo_140", aciertos: 3, segundosOcr: 23, elegida: false }
+  ]
+};
