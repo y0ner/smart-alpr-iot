@@ -1,7 +1,7 @@
-"""Centro de Control y Monitoreo ALPR de Grado Industrial (Smart ALPR IoT).
+"""Consola de acceso y monitoreo ALPR (Smart ALPR IoT).
 
-Implementa la consola SCADA de misión crítica, telemetría de visión artificial,
-auditoría de base de datos relacional y laboratorio del Reto Extra A/B.
+Integra la consola de operación en vivo, consulta de registros en SQLite,
+medición de tiempos por etapa y laboratorio del Reto Extra A/B.
 Diseñado conforme al estándar anti-AI slop (.agents/rules/industrial-ui-standard.md).
 """
 
@@ -49,7 +49,7 @@ from src.math_proof import (
 from src.validator import PlateVoterBuffer
 
 # -----------------------------------------------------------------------------
-# INYECCIÓN DE ESTILOS INDUSTRIALES ANTI-AI SLOP (SCADA / TELEMETRÍA VIAL)
+# INYECCIÓN DE ESTILOS INDUSTRIALES ANTI-AI SLOP
 # -----------------------------------------------------------------------------
 
 INDUSTRIAL_CSS = """
@@ -132,7 +132,7 @@ div[data-testid="stVerticalBlock"][class*="st-key-card_"] {
     margin-top: 2px;
 }
 
-/* Badges de Telemetría Funcional */
+/* Badges de Estado Funcional */
 .badge-ok {
     background: rgba(16, 185, 129, 0.12);
     color: #10B981;
@@ -359,10 +359,10 @@ def render_header(yolo_loaded: bool) -> None:
         <div style="background-color: #11131A; border: 1px solid #1E2230; padding: 14px 20px; border-radius: 6px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
             <div>
                 <h1 style="color: #F3F4F6; font-size: 1.15rem; font-weight: 600; margin: 0; font-family: 'Inter', sans-serif;">
-                    SMART ALPR IOT &bull; CONSOLA DE TELEMETRÍA Y ACCESO VIAL
+                    Smart ALPR IoT · Consola de acceso
                 </h1>
                 <p style="color: #9CA3AF; margin: 3px 0 0 0; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;">
-                    Terminal Perimetral: Riohacha (La Guajira) &bull; Centro Comercial Viva Wajiira / Uniguajira
+                    Riohacha, La Guajira · Universidad de La Guajira
                 </p>
             </div>
             <div style="text-align: right;">
@@ -471,15 +471,15 @@ def _render_photo_results(
 
     primary_det = select_primary_detection(res.detections)
     detector_caption = (
-        "Detección YOLO + Telemetría de Latencias"
+        "Detección YOLO · tiempos por etapa"
         if pipeline.yolo_loaded
-        else "Detección por respaldo morfológico (sin pesos YOLO) + Telemetría de Latencias"
+        else "Detección por bordes (sin pesos YOLO) · tiempos por etapa"
     )
 
     # 1. Visor Principal con Overlays
     with st.container(border=True, key="card_visor"):
         st.markdown(
-            '<div class="industrial-card-header">Visor Perimetral con Telemetría Activa</div>',
+            '<div class="industrial-card-header">Imagen procesada</div>',
             unsafe_allow_html=True,
         )
         st.image(
@@ -609,7 +609,7 @@ def _render_video_file_mode(
 
     with st.container(border=True, key="card_telemetria_video"):
         st.markdown(
-            '<div class="industrial-card-header">Telemetría y Accesos Registrados por Consenso</div>',
+            '<div class="industrial-card-header">Lecturas y accesos registrados (4 de 7 cuadros)</div>',
             unsafe_allow_html=True,
         )
         reading_slot = st.empty()
@@ -704,7 +704,7 @@ def _render_live_camera_mode(
     """Lee cuadros en vivo desde la cámara local mientras el toggle esté activo."""
     with st.container(border=True, key="card_visor_camara"):
         st.markdown(
-            '<div class="industrial-card-header">Visor Perimetral de Cámara Local en Vivo</div>',
+            '<div class="industrial-card-header">Cámara en vivo</div>',
             unsafe_allow_html=True,
         )
         frame_slot = st.empty()
@@ -896,7 +896,7 @@ def view_live_operation(
                 expected_plate=expected_plate,
             )
         else:
-            st.info("Seleccione o cargue una fuente de imagen para inicializar la telemetría.")
+            st.info("Seleccione o cargue una fuente de imagen para iniciar el análisis.")
 
 
 # -----------------------------------------------------------------------------
@@ -965,11 +965,18 @@ def view_database_audit(db: DatabaseManager) -> None:
                         "sentido",
                         "confianza",
                         "momento",
-                        "ruta_captura",
                     ]
                 ],
                 width="stretch",
                 hide_index=True,
+                column_config={
+                    "id": st.column_config.NumberColumn("ID", format="%d"),
+                    "placa": st.column_config.TextColumn("Placa"),
+                    "tipo": st.column_config.TextColumn("Tipo"),
+                    "sentido": st.column_config.TextColumn("Sentido"),
+                    "confianza": st.column_config.NumberColumn("Confianza", format="percent"),
+                    "momento": st.column_config.TextColumn("Momento"),
+                },
             )
         else:
             st.warning(
@@ -1058,7 +1065,7 @@ def view_technical_lab() -> None:
 def main() -> dict[str, Any]:
     """Punto de ejecución de la aplicación Streamlit."""
     st.set_page_config(
-        page_title="Smart ALPR IoT | Telemetría Vial",
+        page_title="Smart ALPR IoT · Consola de acceso",
         layout="wide",
         initial_sidebar_state="expanded",
     )
@@ -1078,7 +1085,7 @@ def main() -> dict[str, Any]:
             """
             <div style="padding: 10px 0 16px 0; border-bottom: 1px solid #1E2230; margin-bottom: 14px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #9CA3AF; text-transform: uppercase;">
-                    Panel de Control SCADA
+                    Consola de acceso
                 </span>
                 <h3 style="color: #F3F4F6; margin: 4px 0 0 0; font-size: 1.05rem;">Smart ALPR IoT</h3>
             </div>

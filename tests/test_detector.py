@@ -392,3 +392,61 @@ def test_process_frame_uses_session_voter_buffer(
     assert len(pipeline.voter_buffer._buffer) == 0
     assert len(sesion._buffer) == 2
     assert pipeline.yolo_loaded is False
+
+
+def test_render_telemetry_panel_scales_and_hides_on_small_frame(
+    memory_db: DatabaseManager, temp_output_dir: Path
+) -> None:
+    """Omite el panel en cuadros angostos (< 360 px) y lo acota en cuadros grandes."""
+    pipeline = ALPRPipeline(
+        db_manager=memory_db,
+        output_dir=temp_output_dir,
+        save_captures=False,
+        use_gpu=False,
+    )
+    latency = PipelineLatency(yolo_ms=1.0, preprocessor_ms=2.0, ocr_ms=3.0, total_ms=6.0, fps=166.7)
+
+    # Cuadro pequeño (200x100): no se dibuja el panel y la imagen queda idéntica
+    small_frame = np.zeros((100, 200, 3), dtype=np.uint8)
+    small_original = small_frame.copy()
+    pipeline._render_industrial_telemetry(small_frame, [], latency, None)
+    assert np.array_equal(small_frame, small_original)
+
+    # Cuadro grande (1280x720): sí se dibuja y el rectángulo no pasa de la mitad del ancho
+    large_frame = np.zeros((720, 1280, 3), dtype=np.uint8)
+    pipeline._render_industrial_telemetry(large_frame, [], latency, None)
+    _, changed_xs = np.where(np.any(large_frame != 0, axis=2))
+    assert changed_xs.size > 0
+    assert int(changed_xs.max()) < 1280 // 2
+
+
+def test_render_telemetry_box_label_uses_proportional_scale(
+    memory_db: DatabaseManager, temp_output_dir: Path
+) -> None:
+    """Verifica que las etiquetas de las cajas usen la misma escala proporcional que el panel."""
+    pipeline = ALPRPipeline(
+        db_manager=memory_db,
+        output_dir=temp_output_dir,
+        save_captures=False,
+        use_gpu=False,
+    )
+    latency = PipelineLatency(yolo_ms=1.0, preprocessor_ms=2.0, ocr_ms=3.0, total_ms=6.0, fps=166.7)
+    det = PlateDetectionResult(
+        bbox=DetectionBBox(x1=10, y1=40, x2=180, y2=90, confidence=0.95, source="yolo"),
+        raw_ocr_text="ABC123",
+        validation=PlateValidator.correct_and_validate("ABC123"),
+        ocr_confidence=0.91,
+    )
+
+    with patch("src.detector.cv2.putText") as mock_put_text:
+        small_frame = np.zeros((100, 200, 3), dtype=np.uint8)
+        pipeline._render_industrial_telemetry(small_frame, [det], latency, None)
+    assert mock_put_text.call_count == 1
+    assert mock_put_text.call_args_list[0].args[4] == pytest.approx(0.3)
+
+    with patch("src.detector.cv2.putText") as mock_put_text:
+        large_frame = np.zeros((720, 1280, 3), dtype=np.uint8)
+        pipeline._render_industrial_telemetry(large_frame, [det], latency, None)
+    assert mock_put_text.call_count == 2
+    assert mock_put_text.call_args_list[0].args[4] == pytest.approx(0.45)
+    assert mock_put_text.call_args_list[1].args[4] == pytest.approx(0.45)
