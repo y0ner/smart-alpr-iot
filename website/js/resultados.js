@@ -1,10 +1,21 @@
 /**
- * Renderiza la tira de etapas (Antes / Después) y las cifras/tabla de resultados
- * directamente desde website/js/datos.js sin cifras hardcodeadas.
+ * Renderiza portada (KPIs), tira de etapas (Antes / Después), cifras, Tabla 1
+ * y galería de muestras directamente desde website/js/datos.js sin cifras fijas.
  */
 
-import { etapas, medicion } from "./datos.js";
+import { etapas, medicion, muestras } from "./datos.js";
 import { traducir } from "./textos.js";
+
+function formatearDecimal(valor, idioma, decimales = 2) {
+  const texto = Number(valor).toFixed(decimales);
+  return idioma === "es" ? texto.replace(".", ",") : texto;
+}
+
+function formatearRangoSegundos(minSeg, maxSeg, idioma) {
+  const minTxt = formatearDecimal(minSeg, idioma, 1);
+  const maxTxt = formatearDecimal(maxSeg, idioma, 1);
+  return `${minTxt}–${maxTxt}`;
+}
 
 function crearCeldaResultado(valor, real, idioma) {
   const td = document.createElement("td");
@@ -14,9 +25,26 @@ function crearCeldaResultado(valor, real, idioma) {
     return td;
   }
   const acierto = valor === real;
-  td.className = acierto ? "si" : "no";
+  td.className = acierto ? "mono si" : "mono no";
   const marca = traducir(idioma, acierto ? "resultados.marca_bien" : "resultados.marca_mal");
   td.textContent = `${valor} · ${marca}`;
+  return td;
+}
+
+function crearCeldaEstado(valor, real, idioma) {
+  const td = document.createElement("td");
+  if (valor === null || valor === undefined) {
+    td.className = "res-falla";
+    td.textContent = traducir(idioma, "resultados.estado_sin_lectura");
+    return td;
+  }
+  if (valor === real) {
+    td.className = "res-ok";
+    td.textContent = traducir(idioma, "resultados.estado_correcta");
+    return td;
+  }
+  td.className = "res-falla";
+  td.textContent = traducir(idioma, "resultados.estado_falla");
   return td;
 }
 
@@ -45,21 +73,58 @@ function crearTarjetaCifra(etiqueta, valorPrincipal, sufijo, descripcion, claseV
 }
 
 /**
- * Conecta las secciones de etapas y resultados con datos.js y el idioma activo.
+ * Conecta la portada, las etapas, los resultados y la galería con datos.js.
  */
 export function montarResultados({ obtenerIdioma }) {
+  const portadaTituloMarca = document.getElementById("portada-titulo-marca");
+  const portadaKpi = document.getElementById("portada-kpi");
+  const portadaAntes = document.getElementById("portada-antes");
+  const portadaDespues = document.getElementById("portada-despues");
+  const portadaKpiPie = document.getElementById("portada-kpi-pie");
+
   const gridEtapas = document.getElementById("etapas-grid");
   const btnAntes = document.getElementById("btn-etapas-antes");
   const btnDespues = document.getElementById("btn-etapas-despues");
   const avisoHuecas = document.getElementById("aviso-letras-huecas");
+
+  const resultadosTitulo = document.getElementById("resultados-titulo");
   const cifrasEl = document.getElementById("cifras-res");
   const tablaEl = document.getElementById("tabla-res");
   const pieEl = document.getElementById("pie-resultados");
 
+  const galeriaTitulo = document.getElementById("galeria-titulo");
+  const galeriaEl = document.getElementById("galeria-muestras");
+
   let modoEtapas = "antes";
   const tieneDespues = Array.isArray(etapas.despues) && etapas.despues.length > 0;
 
+  function pintarPortada(idioma) {
+    const base = medicion.antes;
+    const actual = medicion.despues || base;
+    const antesTxt = `${base.aciertosConPre}/${base.total}`;
+    const despuesTxt = `${actual.aciertosConPre}/${actual.total}`;
+
+    if (portadaTituloMarca) {
+      portadaTituloMarca.textContent = traducir(idioma, "portada.titulo_marca", {
+        aciertos: actual.aciertosConPre,
+        total: actual.total
+      });
+    }
+    if (portadaAntes) portadaAntes.textContent = antesTxt;
+    if (portadaDespues) portadaDespues.textContent = despuesTxt;
+    if (portadaKpi) {
+      portadaKpi.setAttribute(
+        "aria-label",
+        traducir(idioma, "portada.kpi_aria", { antes: antesTxt, despues: despuesTxt })
+      );
+    }
+    if (portadaKpiPie) {
+      portadaKpiPie.textContent = traducir(idioma, "portada.kpi_pie", { total: actual.total });
+    }
+  }
+
   function pintarEtapas(idioma) {
+    if (!gridEtapas || !btnAntes || !btnDespues) return;
     if (!tieneDespues && modoEtapas === "despues") {
       modoEtapas = "antes";
     }
@@ -97,6 +162,7 @@ export function montarResultados({ obtenerIdioma }) {
         traducir(idioma, `etapas.item.${etapa.clave}.alt`);
       img.width = etapa.ancho;
       img.height = etapa.alto;
+      img.loading = "lazy";
       cajaImg.appendChild(img);
 
       const cap = document.createElement("figcaption");
@@ -129,22 +195,26 @@ export function montarResultados({ obtenerIdioma }) {
   }
 
   function pintarResultados(idioma) {
+    if (!cifrasEl || !tablaEl || !pieEl) return;
     const base = medicion.antes;
     const despues = medicion.despues;
-
-    // Las tarjetas muestran la medición más reciente; si hay "después", citan el "antes".
     const actual = despues || base;
+
+    if (resultadosTitulo) {
+      resultadosTitulo.textContent = traducir(idioma, "resultados.titulo", { n: base.total });
+    }
+
     const conAntes = (texto, valorAntes) =>
       despues ? `${texto} ${traducir(idioma, "resultados.cifra_antes", { v: valorAntes })}` : texto;
 
     cifrasEl.replaceChildren();
-    const clasePre = actual.aciertosConPre === 0 ? "mal-t" : "ok-t";
+    const clasePre = actual.aciertosConPre === 0 ? "mal-t" : "acento-t";
     cifrasEl.appendChild(
       crearTarjetaCifra(
         traducir(idioma, "resultados.cifra_pre_t"),
         actual.aciertosConPre,
         ` / ${actual.total}`,
-        conAntes(traducir(idioma, "resultados.cifra_pre_d"), `${base.aciertosConPre} / ${base.total}`),
+        conAntes(traducir(idioma, "resultados.cifra_pre_d"), `${base.aciertosConPre}/${base.total}`),
         clasePre
       )
     );
@@ -153,15 +223,18 @@ export function montarResultados({ obtenerIdioma }) {
         traducir(idioma, "resultados.cifra_sin_t"),
         actual.aciertosSinPre,
         ` / ${actual.total}`,
-        conAntes(traducir(idioma, "resultados.cifra_sin_d"), `${base.aciertosSinPre} / ${base.total}`)
+        conAntes(traducir(idioma, "resultados.cifra_sin_d"), `${base.aciertosSinPre}/${base.total}`)
       )
     );
     cifrasEl.appendChild(
       crearTarjetaCifra(
         traducir(idioma, "resultados.cifra_tiempo_t"),
-        `${actual.segundosMin}–${actual.segundosMax}`,
+        formatearRangoSegundos(actual.segundosMin, actual.segundosMax, idioma),
         " s",
-        conAntes(traducir(idioma, "resultados.cifra_tiempo_d"), `${base.segundosMin}–${base.segundosMax} s`)
+        conAntes(
+          traducir(idioma, "resultados.cifra_tiempo_d"),
+          `${formatearRangoSegundos(base.segundosMin, base.segundosMax, idioma)} s`
+        )
       )
     );
 
@@ -186,55 +259,109 @@ export function montarResultados({ obtenerIdioma }) {
     for (const fila of base.filas) {
       const tr = document.createElement("tr");
 
-      const tdArchivo = document.createElement("td");
-      tdArchivo.textContent = fila.archivo;
+      const thArchivo = document.createElement("th");
+      thArchivo.scope = "row";
+      thArchivo.className = "col-foto";
+      thArchivo.textContent = fila.archivo;
 
       const tdReal = document.createElement("td");
+      tdReal.className = "mono";
       tdReal.textContent = fila.placa;
 
       const tdSin = crearCeldaResultado(fila.sinPre, fila.placa, idioma);
       const tdCon = crearCeldaResultado(fila.conPre, fila.placa, idioma);
 
-      let tdDespues;
+      const filaD = mapaDespues.get(fila.archivo);
+      const tdDespues = document.createElement("td");
+      tdDespues.className = "mono";
       if (!despues) {
-        tdDespues = document.createElement("td");
         tdDespues.className = "pend";
         tdDespues.textContent = traducir(idioma, "resultados.pendiente");
+      } else if (filaD && filaD.conPre !== null && filaD.conPre !== undefined) {
+        tdDespues.textContent = filaD.conPre;
       } else {
-        const filaD = mapaDespues.get(fila.archivo);
-        tdDespues = crearCeldaResultado(filaD ? filaD.conPre : null, fila.placa, idioma);
+        tdDespues.className = "pend";
+        tdDespues.textContent = "—";
       }
 
-      tr.append(tdArchivo, tdReal, tdSin, tdCon, tdDespues);
+      const tdTiempo = document.createElement("td");
+      tdTiempo.className = "mono col-tiempo";
+      if (filaD && typeof filaD.ms === "number" && Number.isFinite(filaD.ms)) {
+        tdTiempo.textContent = `${formatearDecimal(filaD.ms / 1000, idioma, 2)} s`;
+      } else {
+        tdTiempo.textContent = "—";
+      }
+
+      const tdEstado = crearCeldaEstado(filaD ? filaD.conPre : null, fila.placa, idioma);
+
+      tr.append(thArchivo, tdReal, tdSin, tdCon, tdDespues, tdTiempo, tdEstado);
       tablaEl.appendChild(tr);
     }
 
     pieEl.textContent = despues
       ? traducir(idioma, "resultados.pie_despues", { fecha: base.fecha, fechaD: despues.fecha, total: base.total })
       : traducir(idioma, "resultados.pie", { fecha: base.fecha, total: base.total });
+  }
 
-    const subInicio = document.querySelector('#resultados [data-i18n="resultados.sub_inicio"]');
-    if (subInicio) {
-      subInicio.textContent = traducir(idioma, "resultados.sub_inicio", { n: base.total });
+  function pintarGaleria(idioma) {
+    if (!galeriaEl) return;
+    if (galeriaTitulo) {
+      galeriaTitulo.textContent = traducir(idioma, "resultados.galeria_titulo", { n: muestras.length });
+    }
+
+    galeriaEl.replaceChildren();
+    for (const m of muestras) {
+      const figure = document.createElement("figure");
+      figure.className = "muestra-card";
+
+      const marco = document.createElement("div");
+      marco.className = "muestra-marco";
+
+      const img = document.createElement("img");
+      img.src = m.img;
+      img.alt = traducir(idioma, "resultados.muestra_alt", { archivo: m.archivo, placa: m.placa });
+      img.width = m.ancho;
+      img.height = m.alto;
+      img.loading = "lazy";
+      marco.appendChild(img);
+
+      const cap = document.createElement("figcaption");
+      const placaEl = document.createElement("span");
+      placaEl.className = "mono muestra-placa";
+      placaEl.textContent = m.placa;
+
+      const archEl = document.createElement("span");
+      archEl.className = "muestra-archivo";
+      archEl.textContent = m.archivo;
+
+      cap.append(placaEl, archEl);
+      figure.append(marco, cap);
+      galeriaEl.appendChild(figure);
     }
   }
 
   function repintar() {
     const idioma = obtenerIdioma();
+    pintarPortada(idioma);
     pintarEtapas(idioma);
     pintarResultados(idioma);
+    pintarGaleria(idioma);
   }
 
-  btnAntes.addEventListener("click", () => {
-    modoEtapas = "antes";
-    pintarEtapas(obtenerIdioma());
-  });
+  if (btnAntes) {
+    btnAntes.addEventListener("click", () => {
+      modoEtapas = "antes";
+      pintarEtapas(obtenerIdioma());
+    });
+  }
 
-  btnDespues.addEventListener("click", () => {
-    if (!tieneDespues) return;
-    modoEtapas = "despues";
-    pintarEtapas(obtenerIdioma());
-  });
+  if (btnDespues) {
+    btnDespues.addEventListener("click", () => {
+      if (!tieneDespues) return;
+      modoEtapas = "despues";
+      pintarEtapas(obtenerIdioma());
+    });
+  }
 
   repintar();
 
