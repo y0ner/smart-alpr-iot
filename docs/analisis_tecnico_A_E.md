@@ -2,7 +2,7 @@
 ## Sistema Inteligente Lector de Placas Vehiculares (Smart ALPR IoT)
 *Universidad de La Guajira — Facultad de Ingeniería — Programa de Ingeniería de Sistemas*  
 *Asignatura: Internet de las Cosas, Grupo A3 — Docente: Eduardo Luis Sierra Fragozo*  
-*Autores: Yoner De Jesus Isaza Vides y Kerlon Andres Causado Ojeda — Riohacha, noviembre de 2026*  
+*Autor: Yoner De Jesus Isaza Vides — Riohacha, noviembre de 2026*  
 *Caso de Estudio: Control de Acceso y Tarificación Automatizada en Riohacha, La Guajira*
 
 ---
